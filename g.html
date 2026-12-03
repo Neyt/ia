@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Tu guía · Ney IA</title>
+<style>body{margin:0;background:#0d0f12;color:#f3f4f6;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px 20px 60px}main{max-width:640px;margin:0 auto}.tag{display:inline-block;background:#ffd400;color:#000;font-weight:800;letter-spacing:.06em;padding:4px 12px;border-radius:6px;font-size:14px}h1{font-size:28px;line-height:1.15;margin:14px 0}h2{font-size:20px;margin:28px 0 8px;color:#ffd400}pre{background:#16191e;border:1px solid #262b33;border-radius:10px;padding:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:15px;margin:10px 0 0}code{font-family:ui-monospace,Menlo,Consolas,monospace}a{color:#ffd400;word-break:break-all}.mut{color:#9aa3af;font-size:15px}button{margin:8px 0 6px;padding:10px 16px;border:0;border-radius:8px;background:#ffd400;color:#000;font-weight:800;font-size:15px;cursor:pointer}</style></head>
+<body><main><span class="tag" id="tag">NEY IA</span><h1 id="h1">Cargando tu guía…</h1><p class="mut" id="src"></p><div id="g"></div>
+<p class="mut">¿Te sirvió? Sígueme en TikTok <a href="https://www.tiktok.com/@ney_ia">@ney_ia</a>: cada día explico una herramienta de IA.</p></main>
+<script>
+(function(){
+  var API="https://akbxnksjaehugmbeacws.supabase.co/functions/v1/post-lead";
+  var $=function(i){return document.getElementById(i)};
+  var k=(new URLSearchParams(location.search).get("k")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,24);
+  function el(t,txt){var e=document.createElement(t);if(txt!=null)e.textContent=txt;return e}
+  if(!k){location.replace("/ia/");return}
+  fetch(API+"?guia=1&k="+encodeURIComponent(k)).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.ok){$("h1").textContent="No encontré esa guía";return}
+    $("tag").textContent=d.keyword;$("h1").textContent=d.titulo;document.title=d.titulo+" · Ney IA";
+    if(d.enlace&&/^https:\/\//.test(d.enlace)){var s=$("src");s.appendChild(document.createTextNode("Fuente: "));var a=el("a",d.enlace.replace(/^https:\/\//,""));a.href=d.enlace;a.rel="noopener";s.appendChild(a)}
+    var g=$("g"),buf=null;
+    function flush(){if(!buf)return;var pre=el("pre"),c=el("code",buf.join("\n"));pre.appendChild(c);g.appendChild(pre);var b=el("button","Copiar");b.onclick=function(){navigator.clipboard.writeText(c.textContent).then(function(){b.textContent="Copiado"})};g.appendChild(b);buf=null}
+    (d.guia||"").split(/\r?\n/).forEach(function(l){
+      if(l.indexOf("$ ")===0){(buf=buf||[]).push(l.slice(2));return}
+      flush();
+      if(l.indexOf("## ")===0)g.appendChild(el("h2",l.slice(3)));
+      else if(l.trim())g.appendChild(el("p",l));
+    });flush();
+  }).catch(function(){$("h1").textContent="Sin conexión. Recarga la página."});
+})();
+</script></body></html>
