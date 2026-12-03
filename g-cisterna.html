@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><style>body{margin:0;background:#0d0f12;color:#f3f4f6;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px 20px 60px}main{max-width:640px;margin:0 auto}.tag{display:inline-block;background:#ffd400;color:#000;font-weight:800;letter-spacing:.06em;padding:4px 12px;border-radius:6px;font-size:14px}h1{font-size:28px;line-height:1.15;margin:14px 0}h2{font-size:20px;margin:28px 0 8px;color:#ffd400}pre{background:#16191e;border:1px solid #262b33;border-radius:10px;padding:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:15px}code{font-family:ui-monospace,Menlo,Consolas,monospace}li{margin:6px 0}a{color:#ffd400}.mut{color:#9aa3af;font-size:15px}button{margin-top:8px;padding:10px 16px;border:0;border-radius:8px;background:#ffd400;color:#000;font-weight:800;font-size:15px;cursor:pointer}</style><title>El prompt del negocio aburrido · Ney IA</title></head><body><main>
+<span class="tag">CISTERNA</span>
+<h1>El prompt del negocio más aburrido de Quito</h1>
+<p class="mut">Sirve para cualquier servicio repetitivo a edificios (cisternas, ascensores, extintores, fumigación). Cambia lo que está entre corchetes. Pégalo en una IA que pueda buscar en la web.</p>
+<h2>Prompt 1 · La lista de edificios</h2>
+<pre><code id="p1">Actúa como mi asistente de prospección. Mi negocio: [limpieza y desinfección de cisternas] en [sector o barrio, ciudad].
+
+1. Busca en la web y en mapas los edificios residenciales y de oficinas de más de 8 pisos en ese sector. Dame mínimo 30.
+2. Para cada uno busca el contacto público de la administración: nombre del administrador o empresa administradora, teléfono, correo y la página donde lo encontraste.
+3. Entrega una tabla: edificio | dirección | pisos (aprox.) | administrador | teléfono | correo | fuente (link).
+4. Si no encuentras un dato, escribe "no encontrado". No inventes nombres, teléfonos ni correos.
+5. Al final, dime cuáles 10 contactaría primero y por qué.</code></pre><button data-c="p1">Copiar</button>
+<h2>Prompt 2 · El mensaje al administrador</h2>
+<pre><code id="p2">Con la tabla anterior, escribe para cada administrador un mensaje corto de WhatsApp (máximo 4 líneas), en español de [Ecuador], trato de usted, sin exagerar ni prometer lo que no puedo cumplir:
+
+- Línea 1: saludo con su nombre y el nombre del edificio.
+- Línea 2: una sola pregunta: "¿Cuándo fue la última limpieza de la cisterna?"
+- Línea 3: mi oferta: la limpieza de este semestre con informe y fotos del antes y el después.
+- Línea 4: "Si ya la hicieron, le escribo en 6 meses."
+
+Dame también un mensaje de seguimiento para 5 días después, de 2 líneas.</code></pre><button data-c="p2">Copiar</button>
+<h2>Cómo usarlo bien</h2>
+<ul>
+<li>Verifica cada contacto antes de escribir: la IA se equivoca con teléfonos.</li>
+<li>Envía los mensajes tú, uno por uno, desde tu número. No hagas envíos masivos: WhatsApp bloquea y además molesta.</li>
+<li>Escribe solo a contactos de administración publicados para ese fin, y deja de escribir a quien te diga que no.</li>
+<li>El negocio está en la repetición: agenda el siguiente servicio a 6 meses el mismo día que terminas.</li>
+</ul>
+<p class="mut">¿Qué otro negocio aburrido automatizo? Dímelo en TikTok <a href="https://www.tiktok.com/@ney_ia">@ney_ia</a>.</p>
+</main><script>document.querySelectorAll("button[data-c]").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.dataset.c).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent="Copiado"})})})</script></body></html>
