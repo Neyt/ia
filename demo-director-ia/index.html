@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Demo privada · Director de Inteligencia Artificial</title>
+<meta name="description" content="Demo privada del Director de IA tercerizado.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B0D12'/%3E%3Ccircle cx='11.5' cy='16' r='4' fill='%23F5F6F8'/%3E%3Ccircle cx='22.5' cy='8.5' r='2.2' fill='%232E5BFF'/%3E%3Ccircle cx='24' cy='16' r='2.2' fill='%232E5BFF'/%3E%3Ccircle cx='22.5' cy='23.5' r='2.2' fill='%232E5BFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F8;--surface:#fff;--surface2:#EEF0F4;--ink:#0B0D12;--muted:#5B616E;--line:#E1E4EA;--accent:#2E5BFF;--ok:#128A4D;--warn:#B26A00}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--surface:#0F1115;--surface2:#171A20;--ink:#F3F4F7;--muted:#9097A4;--line:#23272F;--accent:#6E8BFF;--ok:#3CCB7F;--warn:#E5A43A}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;font-size:15px}
+.brand svg{width:28px;height:28px;flex:none}
+.chip{font:500 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 10px;white-space:nowrap}
+.eyebrow{font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,8vw,64px);line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:14px 0 16px}
+h2{font-size:clamp(26px,5.2vw,38px);line-height:1.08;letter-spacing:-.035em;font-weight:600;margin:10px 0 10px}
+p.lead{font-size:clamp(17px,2.6vw,20px);color:var(--muted);max-width:620px;margin:0 0 24px}
+section{padding:56px 0}
+.hero{padding:52px 0 36px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#000}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.panel{box-shadow:0 18px 50px -28px rgba(11,13,18,.35)}
+.muted{color:var(--muted)}
+.note{font:400 12px/1.4 "Geist Mono",ui-monospace,monospace;color:var(--muted);margin-top:12px}
+
+/* tabs + chat */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:18px 0 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:500 14px/1 inherit;font-family:inherit;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chat{padding:0;overflow:hidden}
+.chat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:var(--muted)}
+.log{min-height:330px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:15.5px;line-height:1.4;animation:in .28s ease both}
+.msg small{display:block;margin-top:5px;font:400 11px/1 "Geist Mono",ui-monospace,monospace;opacity:.65}
+.them{align-self:flex-start;background:var(--surface2);border-bottom-left-radius:6px}
+.agent{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:6px}
+@media (prefers-color-scheme:dark){.agent{color:#000}}
+.sys{align-self:center;max-width:100%;text-align:center;font:400 12px/1.45 "Geist Mono",ui-monospace,monospace;color:var(--muted);padding:4px 8px}
+.sys b{color:var(--ink);font-weight:500}
+.typing{align-self:flex-end;display:flex;gap:4px;padding:14px;border-radius:18px;background:var(--surface2)}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.chat-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
+.replay{border:0;background:none;color:var(--accent);font:500 14px/1 inherit;font-family:inherit;cursor:pointer;padding:8px 0}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.msg{animation:none}html{scroll-behavior:auto}}
+
+/* calculator */
+.calc{display:grid;gap:22px}
+@media (min-width:760px){.calc{grid-template-columns:1.1fr .9fr;align-items:start}}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px}
+.field output{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.result{background:var(--ink);color:var(--bg);border-radius:22px;padding:24px}
+.result .big{font-size:clamp(44px,11vw,68px);font-weight:600;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0 6px}
+.result .mono{color:inherit;opacity:.65}
+.result p{margin:0;opacity:.8;font-size:15px}
+.bars{margin-top:20px;display:grid;gap:10px}
+.bar{font-size:13px}
+.bar span{display:flex;justify-content:space-between;opacity:.8;margin-bottom:5px}
+.track{height:8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 18%,transparent);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--bg);transition:width .25s ease}
+.fill.acc{background:var(--accent)}
+
+/* steps + tiers */
+.grid3{display:grid;gap:12px}
+@media (min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.step .n{font:500 12px/1 "Geist Mono",ui-monospace,monospace;color:var(--accent)}
+.step h3,.tier h3{font-size:18px;letter-spacing:-.02em;margin:10px 0 6px;font-weight:600}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.tiers{grid-template-columns:repeat(4,1fr)}}
+.tier{padding:18px}
+.tier .q{font-size:38px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.tier p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.tier.top{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tier.top p{color:inherit;opacity:.7}
+
+.pilot{display:grid;gap:18px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 4px}
+.fact{background:var(--surface2);border-radius:16px;padding:14px}
+.fact b{display:block;font-size:22px;letter-spacing:-.03em;font-weight:600}
+.fact span{font-size:13px;color:var(--muted)}
+footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0B0D12"/><path d="M12 16 C 15 10, 19 8.5, 22.5 8.5 M12 16 L 24 16 M12 16 C 15 22, 19 23.5, 22.5 23.5" stroke="#F5F6F8" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".55"/><circle cx="11.5" cy="16" r="4" fill="#F5F6F8"/><circle cx="22.5" cy="8.5" r="2.2" fill="#2E5BFF"/><circle cx="24" cy="16" r="2.2" fill="#2E5BFF"/><circle cx="22.5" cy="23.5" r="2.2" fill="#2E5BFF"/></svg>
+      <span>Director de IA</span>
+    </div>
+    <span class="chip">Demo privada</span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Preparada para Santi</div>
+    <h1>Un Director de IA para tu empresa, sin contratar uno.</h1>
+    <p class="lead">Igual que el contador externo: un equipo de agentes que responde, da seguimiento y te reporta. Lo que cambia se ve en las ventas de este mes, no en un ahorro a fin de año.</p>
+    <div class="btns">
+      <a class="btn primary" href="#demo">Ver la demo</a>
+      <a class="btn" href="#calc">Probar con mis números</a>
+    </div>
+  </div>
+</section>
+
+<section id="demo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow">01 · Módulo comercial</div>
+    <h2>Así trabaja mientras tú haces otra cosa.</h2>
+    <p class="muted" style="margin:0;max-width:600px">Tres momentos donde hoy se pierde la venta. Toca cada uno.</p>
+
+    <div class="tabs" role="tablist" aria-label="Escenarios">
+      <button class="tab" role="tab" aria-selected="true" data-s="consulta">Cliente pregunta de noche</button>
+      <button class="tab" role="tab" aria-selected="false" data-s="seguimiento">Cotización sin respuesta</button>
+      <button class="tab" role="tab" aria-selected="false" data-s="reporte">Reporte del lunes</button>
+    </div>
+
+    <div class="card chat panel">
+      <div class="chat-top">
+        <div class="who"><span class="dot"></span><span id="who">Chat de tu página web</span></div>
+        <span class="mono" id="when">mar 21:47</span>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chat-foot">
+        <span class="mono">Ejemplo ilustrativo</span>
+        <button class="replay" id="replay" type="button">Repetir ↻</button>
+      </div>
+    </div>
+    <p class="note">Simulación con datos inventados. No es una conversación real ni un cliente real.</p>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="eyebrow">02 · Ingresos, no ahorros</div>
+    <h2>¿Cuánta venta se queda sin contestar?</h2>
+    <p class="muted" style="margin:0 0 22px;max-width:600px">Mueve los controles con tus cifras. La cuenta es tuya, no nuestra.</p>
+
+    <div class="calc">
+      <div class="card">
+        <div class="field">
+          <label for="c">Consultas al mes <output id="co">300</output></label>
+          <input id="c" type="range" min="50" max="2000" step="10" value="300">
+        </div>
+        <div class="field">
+          <label for="p">Quedan sin respuesta o sin seguimiento <output id="po">30%</output></label>
+          <input id="p" type="range" min="0" max="80" step="1" value="30">
+        </div>
+        <div class="field">
+          <label for="k">De esas, comprarían si alguien insiste <output id="ko">10%</output></label>
+          <input id="k" type="range" min="0" max="50" step="1" value="10">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="t">Venta promedio <output id="to">$120</output></label>
+          <input id="t" type="range" min="10" max="2000" step="10" value="120">
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="mono">Venta adicional estimada al mes</div>
+        <div class="big" id="rev">$1.080</div>
+        <p><span id="deals">9</span> ventas más al mes · <span id="year">$12.960</span> al año</p>
+        <div class="bars">
+          <div class="bar"><span><em style="font-style:normal">Consultas atendidas hoy</em><b id="b1t">210</b></span><div class="track"><div class="fill" id="b1" style="width:70%"></div></div></div>
+          <div class="bar"><span><em style="font-style:normal">Con respuesta y seguimiento</em><b id="b2t">300</b></span><div class="track"><div class="fill acc" id="b2" style="width:100%"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Estimación hecha con los números que tú pones. No es una promesa de resultado.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">03 · Cómo se contrata</div>
+    <h2>Tercerizado, como tu contador.</h2>
+    <div class="grid3" style="margin-top:20px">
+      <div class="card step"><div class="n">PASO 1</div><h3>Una hora contigo</h3><p>Vemos dónde está la venta y qué se está quedando sin atender.</p></div>
+      <div class="card step"><div class="n">PASO 2</div><h3>Instalamos lo comercial</h3><p>Respuesta en tu web y WhatsApp, seguimiento a cotizaciones y aviso a tu equipo.</p></div>
+      <div class="card step"><div class="n">PASO 3</div><h3>Reporte y consultas</h3><p>Cada lunes sabes qué entró y qué decide solo tu firma. Consultas con tu director según el nivel.</p></div>
+    </div>
+
+    <h3 style="font-size:18px;letter-spacing:-.02em;margin:34px 0 12px;font-weight:600">Niveles por consultas al mes</h3>
+    <div class="tiers">
+      <div class="card tier"><div class="q">5</div><h3>Básico</h3><p>Para empezar con un solo frente.</p></div>
+      <div class="card tier"><div class="q">10</div><h3>Plus</h3><p>Ventas y seguimiento a la vez.</p></div>
+      <div class="card tier"><div class="q">20</div><h3>Pro</h3><p>Varias áreas pidiendo cosas.</p></div>
+      <div class="card tier top"><div class="q">∞</div><h3>Premium</h3><p>Consultas abiertas y estrategia a medida.</p></div>
+    </div>
+    <p class="note">Los precios de cada nivel van por correo.</p>
+  </div>
+</section>
+
+<section id="piloto" style="padding-top:20px">
+  <div class="wrap">
+    <div class="card panel pilot">
+      <div>
+        <div class="eyebrow">04 · Tu sesión piloto</div>
+        <h2>Empezamos contigo.</h2>
+        <p class="muted" style="margin:0;max-width:560px">Una sesión de trabajo enfocada en hacer crecer tu empresa. Sales con el primer frente definido.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>1 hora</b><span>una sola sesión</span></div>
+        <div class="fact"><b>$0</b><span>no se cobra</span></div>
+        <div class="fact"><b>Filmada</b><span>para mostrar el método</span></div>
+        <div class="fact"><b>3 personas</b><span>a quienes presentarlo</span></div>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="mailto:info@directordeinteligenciaartificial.com?subject=Mi%20sesi%C3%B3n%20piloto">Responder a Ney por correo</a>
+        <a class="btn" href="https://wa.me/593989972106?text=Hola%2C%20vi%20la%20demo%20del%20Director%20de%20IA">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Página privada, fuera de buscadores. Las conversaciones y cifras son ejemplos ilustrativos. · Director de Inteligencia Artificial</div>
+</footer>
+
+<script>
+(function(){
+  var S = {
+    consulta: { who:"Chat de tu página web", when:"mar 21:47", steps:[
+      ["them","Hola, ¿tienen stock de la caja de 12? ¿A cuánto sale?","21:47"],
+      ["agent","Hola. Sí hay stock. La caja de 12 está en $84 y llega mañana en Quito. ¿Te la separo?","21:47 · 8 s después"],
+      ["them","Sí, 3 cajas.","21:49"],
+      ["agent","Listo: 3 cajas, $252. Te envío el link de pago y aviso a bodega para el despacho.","21:49"],
+      ["sys","Pedido registrado · <b>bodega y ventas avisados</b> · nadie del equipo estaba conectado"]
+    ]},
+    seguimiento: { who:"WhatsApp de la empresa", when:"vie 09:02", steps:[
+      ["sys","Martes · cotización enviada a un distribuidor"],
+      ["sys","Viernes · <b>tres días sin respuesta</b>. El agente escribe solo:"],
+      ["agent","Hola Carla, ¿pudiste revisar la cotización del martes? Si cierras esta semana te mantengo el precio.","09:02"],
+      ["them","Se me pasó. Mándamela con 20 cajas en vez de 15.","09:40"],
+      ["agent","Hecho, cotización actualizada a 20 cajas. Ya está en tu correo.","09:40"],
+      ["sys","A ti te llega: <b>“Subió su pedido a 20 cajas. Falta tu aprobación del precio.”</b>"]
+    ]},
+    reporte: { who:"Tu Director de IA → tú", when:"lun 07:00", steps:[
+      ["agent","Buenos días. La semana pasada entraron 214 consultas y 209 se respondieron en menos de un minuto.","07:00"],
+      ["agent","Salieron 31 cotizaciones y se cerraron 12. Hay 9 seguimientos que esperan una decisión tuya.","07:00"],
+      ["them","¿Cuáles son los 3 más grandes?","07:12"],
+      ["agent","1) Distribuidor del norte, 20 cajas, pide 5% menos. 2) Cadena de tiendas, primer pedido. 3) Cliente que no compra hace 60 días. ¿Te preparo las tres respuestas?","07:12"],
+      ["sys","Tú decides en <b>dos minutos</b>; el agente ejecuta"]
+    ]}
+  };
+  var log=document.getElementById("log"), who=document.getElementById("who"), when=document.getElementById("when");
+  var tabs=[].slice.call(document.querySelectorAll(".tab")), timers=[], current="consulta";
+  var still=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function add(step){
+    var d=document.createElement("div");
+    d.className = step[0]==="sys" ? "sys" : "msg "+step[0];
+    d.innerHTML = step[1] + (step[2] ? "<small>"+step[2]+"</small>" : "");
+    log.appendChild(d);
+  }
+  function play(key){
+    current=key; timers.forEach(clearTimeout); timers=[]; log.innerHTML="";
+    var sc=S[key]; who.textContent=sc.who; when.textContent=sc.when;
+    if(still){ sc.steps.forEach(add); return; }
+    var t=250;
+    sc.steps.forEach(function(step){
+      if(step[0]==="agent"){
+        timers.push(setTimeout(function(){
+          var ty=document.createElement("div"); ty.className="typing"; ty.id="ty"; ty.innerHTML="<i></i><i></i><i></i>"; log.appendChild(ty);
+        }, t));
+        t+=850;
+        timers.push(setTimeout(function(){ var ty=document.getElementById("ty"); if(ty) ty.remove(); add(step); }, t));
+      } else {
+        timers.push(setTimeout(function(){ add(step); }, t));
+      }
+      t+=1100;
+    });
+  }
+  tabs.forEach(function(b){
+    b.addEventListener("click", function(){
+      tabs.forEach(function(x){ x.setAttribute("aria-selected", x===b ? "true" : "false"); });
+      play(b.dataset.s);
+    });
+  });
+  document.getElementById("replay").addEventListener("click", function(){ play(current); });
+  play("consulta");
+
+  // calculator
+  var $=function(id){return document.getElementById(id);};
+  var money=function(n){ return "$"+Math.round(n).toLocaleString("es-EC"); };
+  function calc(){
+    var c=+$("c").value, p=+$("p").value/100, k=+$("k").value/100, t=+$("t").value;
+    var lost=c*p, deals=lost*k, rev=deals*t;
+    $("co").textContent=c.toLocaleString("es-EC"); $("po").textContent=Math.round(p*100)+"%";
+    $("ko").textContent=Math.round(k*100)+"%"; $("to").textContent=money(t);
+    $("rev").textContent=money(rev); $("deals").textContent=Math.round(deals).toLocaleString("es-EC");
+    $("year").textContent=money(rev*12);
+    $("b1").style.width=Math.max(2,(1-p)*100)+"%"; $("b1t").textContent=Math.round(c-lost).toLocaleString("es-EC");
+    $("b2t").textContent=c.toLocaleString("es-EC");
+  }
+  ["c","p","k","t"].forEach(function(id){ $(id).addEventListener("input", calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
