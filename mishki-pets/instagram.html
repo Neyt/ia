@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Instagram @mishkipets · simulación</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F4E52'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-family='Arial' font-weight='700' fill='%23F3EADB'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { width: 390px; font-family: Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #0f0f0f; -webkit-font-smoothing: antialiased; }
+  .sim { background: #1F4E52; color: #F3EADB; text-align: center; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; padding: 6px 8px; }
+  .status { display: flex; justify-content: space-between; align-items: center; padding: 12px 26px 4px; font-weight: 600; font-size: 15px; }
+  .status .icons { display: flex; gap: 6px; align-items: center; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 6px; }
+  .top .user { display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 700; }
+  .top .right { display: flex; gap: 20px; align-items: center; }
+
+  .prof { display: flex; align-items: center; padding: 10px 16px 12px; gap: 22px; }
+  .avatar-ring { width: 92px; height: 92px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, #C9A24B, #A86A3A, #C9A24B, #1F4E52, #C9A24B); flex: none; }
+  .avatar { width: 100%; height: 100%; border-radius: 50%; background: #1F4E52; border: 3px solid #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #F3EADB; }
+  .avatar b { font-family: Poppins; font-weight: 800; font-size: 17px; letter-spacing: .06em; }
+  .avatar span { font-family: Poppins; font-weight: 700; font-size: 8px; letter-spacing: .25em; color: #C9A24B; margin-top: 1px; }
+  .stats { display: flex; flex: 1; justify-content: space-around; text-align: center; }
+  .stats b { display: block; font-size: 17px; font-weight: 700; }
+  .stats span { font-size: 13.5px; }
+
+  .bio { padding: 0 16px; font-size: 14px; line-height: 1.35; }
+  .bio .name { font-weight: 700; }
+  .bio .cat { color: #737373; }
+  .bio a { color: #00376B; text-decoration: none; font-weight: 500; }
+  .bio .simtxt { color: #8a8a8a; font-size: 12px; }
+
+  .btns { display: flex; gap: 6px; padding: 12px 16px 4px; }
+  .btns div { flex: 1; text-align: center; background: #EFEFEF; border-radius: 8px; padding: 7px 0; font-weight: 600; font-size: 14px; }
+  .btns .follow { background: #1F4E52; color: #fff; }
+  .btns .icon { flex: 0 0 36px; display: grid; place-items: center; padding: 0; }
+
+  .hl { display: flex; gap: 12px; padding: 14px 16px 12px; overflow: hidden; }
+  .hl .h { width: 62px; text-align: center; font-size: 12px; flex: none; }
+  .hl .c { width: 62px; height: 62px; border-radius: 50%; border: 1px solid #dbdbdb; padding: 3px; margin: 0 auto 5px; }
+  .hl .c div { width: 100%; height: 100%; border-radius: 50%; background: #F3EADB; overflow: hidden; display: grid; place-items: center; }
+  .hl .c img { width: 100%; height: 100%; object-fit: cover; }
+  .hl .c.txt div { background: #1F4E52; color: #F3EADB; font-family: Poppins; font-weight: 700; font-size: 11px; }
+
+  .tabs { display: flex; border-top: 1px solid #efefef; margin-top: 4px; }
+  .tabs div { flex: 1; display: grid; place-items: center; height: 44px; color: #8e8e8e; }
+  .tabs .on { color: #0f0f0f; border-bottom: 1.5px solid #0f0f0f; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .cell { position: relative; aspect-ratio: 3/4; overflow: hidden; background: #eee; }
+  .cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cell .views { position: absolute; left: 7px; bottom: 6px; color: #fff; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 4px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .cell .reel { position: absolute; right: 7px; top: 7px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .cell .views svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .bottomnav { display: flex; justify-content: space-around; align-items: center; height: 50px; border-top: 1px solid #efefef; margin-top: 2px; }
+  .home-ind { width: 134px; height: 5px; background: #0f0f0f; border-radius: 3px; margin: 8px auto 8px; }
+</style>
+</head>
+<body>
+  <div class="sim">Simulación · cifras de ejemplo</div>
+  <div class="status">
+    <span>9:41</span>
+    <div class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.6" fill="#000"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.6" fill="#000"/><rect x="10" y="3" width="3" height="9" rx="0.6" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="0.6" fill="#000"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 10.5l2-2.4a3 3 0 0 0-4 0z" fill="#000"/><path d="M3.5 6.2a6.5 6.5 0 0 1 9 0" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M1 3.6a10 10 0 0 1 14 0" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" stroke="#000" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="19" height="8" rx="1.8" fill="#000"/><path d="M24 4v4c1-.3 1.5-1 1.5-2S25 4.3 24 4z" fill="#000" fill-opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="top">
+    <div class="user">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      mishkipets
+      <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3897F0"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="right">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#000"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+    </div>
+  </div>
+
+  <div class="prof">
+    <div class="avatar-ring"><div class="avatar"><b>MISHKI</b><span>PETS</span></div></div>
+    <div class="stats">
+      <div><b>86</b><span>publicaciones</span></div>
+      <div><b>114.327</b><span>seguidores</span></div>
+      <div><b>312</b><span>seguidos</span></div>
+    </div>
+  </div>
+
+  <div class="bio">
+    <div class="name">Mishki Pets</div>
+    <div class="cat">Marca de productos para mascotas</div>
+    <div>Masticables de caldo de hueso para perros 🐶🦴</div>
+    <div>Hecho en Ecuador · Receta sencilla</div>
+    <div>El gustito de tu perro 🇪🇨</div>
+    <a href="#">mishki.ec</a>
+    <div class="simtxt">Perfil simulado, la cuenta no existe todavía.</div>
+  </div>
+
+  <div class="btns">
+    <div class="follow">Seguir</div>
+    <div>Mensaje</div>
+    <div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></div>
+  </div>
+
+  <div class="hl">
+    <div class="h"><div class="c"><div><img src="assets/ig/t02.jpg" alt=""></div></div>Colores</div>
+    <div class="h"><div class="c txt"><div>¿Qué<br>es?</div></div>Qué es</div>
+    <div class="h"><div class="c"><div><img src="assets/ig/t01.jpg" alt=""></div></div>La barra</div>
+    <div class="h"><div class="c txt"><div>EC</div></div>Ecuador</div>
+    <div class="h"><div class="c"><div><img src="assets/ig/t03.jpg" alt=""></div></div>Mishki</div>
+  </div>
+
+  <div class="tabs">
+    <div class="on"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+    <div><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8.5 3.2L11 8M14 3.2L16.5 8"/><path d="M10.5 11.5l4 2.5-4 2.5z" fill="currentColor"/></svg></div>
+    <div><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1-3 3-4.2 5.5-4.2s4.5 1.2 5.5 4.2"/></svg></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="bottomnav">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8" stroke-linecap="round"/></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8.5 3.2L11 8M14 3.2L16.5 8"/><path d="M10.5 11.5l4 2.5-4 2.5z" fill="#000"/></svg>
+    <div style="width:26px;height:26px;border-radius:50%;background:#1F4E52;border:2px solid #000"></div>
+  </div>
+  <div class="home-ind"></div>
+
+<script>
+  const play = '<svg class="views-ico" width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg>';
+  const reel = '<svg class="reel" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8.5 3.2L11 8M14 3.2L16.5 8"/><path d="M10.5 11.5l4 2.5-4 2.5z" fill="#fff"/></svg>';
+  const car = '<svg class="reel" width="18" height="18" viewBox="0 0 24 24" fill="#fff"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12" fill="none" stroke="#fff" stroke-width="2"/></svg>';
+  const posts = [
+    ['t02', '1,2 M', 'reel'],
+    ['d01', '846 mil', 'reel'],
+    ['t08', '512 mil', 'reel'],
+    ['d05', '328 mil', 'reel'],
+    ['d03', '', 'car'],
+    ['t05', '274 mil', 'reel'],
+    ['t12', '691 mil', 'reel'],
+    ['d02', '', ''],
+    ['t09', '189 mil', 'reel'],
+    ['d04', '', 'car'],
+    ['t07', '233 mil', 'reel'],
+    ['t01', '156 mil', 'reel'],
+  ];
+  document.getElementById('grid').innerHTML = posts.map(([img, v, k]) =>
+    '<div class="cell"><img src="assets/ig/' + img + '.jpg" alt="">' +
+    (k === 'reel' ? reel : k === 'car' ? car : '') +
+    (v ? '<div class="views">' + play + v + '</div>' : '') + '</div>'
+  ).join('');
+</script>
+</body>
+</html>

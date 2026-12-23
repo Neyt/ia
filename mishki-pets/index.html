@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mishki Pets · El gustito de tu perro, hecho en Ecuador</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F4E52'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-family='Arial' font-weight='700' fill='%23F3EADB'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1F4E52; --teal-dark: #153A3D; --cream: #F3EADB; --cream-2: #EAE0CF;
+    --gold: #C9A24B; --caramel: #A86A3A; --ink: #2B2B2B; --muted: #5E6664;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Poppins, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.55; }
+  img, video { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+
+  .draftbar { background: var(--teal-dark); color: #E9DFC9; font-size: 12px; letter-spacing: .06em; text-align: center; padding: 6px 12px; text-transform: uppercase; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(243,234,219,.94); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(31,78,82,.12); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { display: flex; align-items: baseline; gap: 8px; }
+  .logo b { font-size: 30px; font-weight: 800; letter-spacing: .12em; color: var(--teal); }
+  .logo span { font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--gold); }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 500; color: var(--teal); }
+  nav a:hover { color: var(--caramel); }
+  .btn { display: inline-block; background: var(--teal); color: var(--cream); font-weight: 600; padding: 14px 28px; border-radius: 10px; border: 0; font-size: 16px; cursor: pointer; font-family: inherit; transition: background .2s; }
+  .btn:hover { background: var(--teal-dark); }
+  .btn.small { padding: 10px 18px; font-size: 14px; }
+  .btn.gold { background: var(--caramel); }
+  .btn.gold:hover { background: #8d5730; }
+
+  .hero { padding: 64px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--caramel); font-weight: 600; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px; }
+  .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--gold); }
+  h1 { font-size: clamp(38px, 5.2vw, 66px); line-height: 1.08; margin: 0 0 22px; color: var(--teal); font-weight: 800; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--caramel); }
+  .lead { font-size: 20px; color: var(--muted); max-width: 480px; margin: 0 0 30px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .link-soft { color: var(--teal); font-weight: 600; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
+  .hero-media { position: relative; }
+  .hero-media img { width: 100%; border-radius: 22px; box-shadow: 0 24px 50px rgba(31,78,82,.18); }
+  .badge { position: static; display: inline-block; margin: 14px 0 0 4px; background: var(--teal); color: var(--cream); border-radius: 14px; padding: 12px 18px; font-weight: 600; font-size: 14px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+  .badge small { display: block; color: var(--gold); font-weight: 500; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+
+  section { padding: 84px 0; }
+  h2 { font-size: clamp(30px, 3.6vw, 44px); color: var(--teal); margin: 0 0 14px; font-weight: 800; line-height: 1.15; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 0 40px; }
+  .center { text-align: center; }
+  .center .sub { margin-left: auto; margin-right: auto; }
+
+  .que { background: var(--teal); color: var(--cream); }
+  .que h2 { color: var(--cream); }
+  .que .sub { color: #D9CFBC; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--cream); color: var(--ink); border-radius: 16px; padding: 28px 26px; }
+  .card .ico { width: 48px; height: 48px; border-radius: 50%; background: var(--cream-2); display: grid; place-items: center; margin-bottom: 16px; }
+  .card h3 { margin: 0 0 8px; color: var(--teal); font-size: 21px; }
+  .card p { margin: 0; color: #4d5654; }
+
+  .colores-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .color { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 22px rgba(31,78,82,.08); text-align: center; }
+  .color img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+  .color div { padding: 12px 6px 14px; font-weight: 600; color: var(--teal); font-size: 15px; }
+
+  .producto { background: var(--cream-2); }
+  .producto-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+  .phone { width: min(340px, 100%); margin: 0 auto; border-radius: 30px; overflow: hidden; box-shadow: 0 26px 50px rgba(31,78,82,.25); border: 6px solid var(--teal); background: #e6dccb; }
+  .phone video { width: 100%; aspect-ratio: 9/16; object-fit: cover; }
+  .feat { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+  .feat li { display: flex; gap: 14px; align-items: flex-start; font-size: 17px; }
+  .feat li::before { content: ""; flex: none; width: 12px; height: 12px; margin-top: 8px; border-radius: 50%; background: var(--gold); }
+
+  .ecuador-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .greca { height: 14px; margin: 0 0 26px; background: repeating-linear-gradient(90deg, var(--gold) 0 14px, transparent 14px 20px, var(--gold) 20px 26px, transparent 26px 40px); opacity: .9; width: 180px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 22px rgba(31,78,82,.08); }
+  .stat b { display: block; font-size: 22px; color: var(--caramel); margin-bottom: 6px; }
+  .stat span { color: var(--muted); font-size: 15px; }
+
+  .pub { background: var(--teal-dark); color: var(--cream); }
+  .pub h2 { color: var(--cream); }
+  .pub .sub { color: #CFC5B2; }
+  .ad-slot { position: relative; aspect-ratio: 16/9; max-width: 900px; margin: 0 auto; border: 2px dashed rgba(201,162,75,.75); border-radius: 20px; display: grid; place-items: center; text-align: center; background: radial-gradient(circle at 50% 40%, rgba(201,162,75,.12), rgba(0,0,0,0) 60%); padding: 24px; }
+  .ad-slot .play { width: 78px; height: 78px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; margin: 0 auto 18px; }
+  .ad-slot .play::after { content: ""; border-left: 24px solid var(--teal-dark); border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 6px; }
+  .ad-slot h3 { margin: 0 0 6px; font-size: 24px; color: var(--cream); }
+  .ad-slot p { margin: 0; color: #CFC5B2; }
+  .ad-slot .tag { position: absolute; top: 16px; left: 18px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+
+  .empaque { background: var(--cream); }
+  .empaque-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .empaque-card { margin: 0; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 18px 40px rgba(31,78,82,.12); }
+  .empaque-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+  .empaque-card figcaption { padding: 14px 18px 16px; font-size: 13px; color: var(--muted); }
+  .formatos { display: grid; gap: 14px; margin-top: 8px; }
+  .formato { background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 8px 22px rgba(31,78,82,.08); }
+  .formato b { display: block; color: var(--teal); font-size: 18px; margin-bottom: 4px; }
+  .formato span { color: var(--muted); font-size: 15px; }
+
+  .prueba { background: var(--cream); }
+  .prueba-box { background: #fff; border-radius: 24px; padding: 48px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; box-shadow: 0 18px 40px rgba(31,78,82,.1); }
+  form { display: grid; gap: 12px; margin-top: 22px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  input { font: inherit; padding: 14px 16px; border: 1px solid #D9CFBC; border-radius: 10px; background: #FBF8F2; width: 100%; }
+  .note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .prueba-img { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: end; background: var(--cream); border-radius: 18px; padding: 22px 18px 10px; }
+  .prueba-img img { width: 100%; height: 300px; object-fit: contain; }
+
+  .insta-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .insta-grid figure { margin: 0; }
+  .insta-grid figure img { width: min(380px, 100%); margin: 0 auto; border-radius: 28px; box-shadow: 0 26px 50px rgba(31,78,82,.22); border: 1px solid rgba(0,0,0,.08); }
+  .insta-grid figcaption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .pill { display: inline-block; background: var(--cream-2); color: var(--teal); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+
+  footer { background: var(--teal); color: var(--cream); padding: 30px 0; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; }
+  .foot .muestra { color: var(--gold); font-weight: 500; }
+  .foot small { display: block; width: 100%; color: #B9C4C2; font-size: 12px; margin-top: 4px; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .hero-grid, .producto-grid, .ecuador-grid, .prueba-box, .insta-grid, .empaque-grid { grid-template-columns: 1fr; gap: 36px; }
+    .cards { grid-template-columns: 1fr; }
+    .colores-grid { grid-template-columns: repeat(3, 1fr); }
+    .badge { margin-top: 12px; }
+    .prueba-box { padding: 30px 22px; }
+    .row { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+    .hero { padding: 40px 0 56px; }
+  }
+  @media (max-width: 480px) {
+    .colores-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: 1fr; }
+    .logo b { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="draftbar">Propuesta conceptual · Muestra aún no a la venta</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio"><b>MISHKI</b><span>PETS</span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#que-es">Qué es</a></li>
+        <li><a href="#colores">Colores</a></li>
+        <li><a href="#empaque">Empaque</a></li>
+        <li><a href="#ecuador">Hecho en Ecuador</a></li>
+        <li><a href="#publicidad">Publicidad</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+      </ul>
+    </nav>
+    <a class="btn small" href="#pruebalo">Quiero probarlo</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Masticables de caldo de hueso para perros</div>
+        <h1>El gustito de tu perro, <em>hecho en Ecuador</em></h1>
+        <p class="lead">Masticables de caldo de hueso, con una receta sencilla. Muy pronto.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#pruebalo">Quiero probarlo</a>
+          <a class="link-soft" href="#que-es">Conoce Mishki</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/barras_colores_recorte.png" alt="Seis barras largas de Mishki Pets en distintos tonos, del amarillo con hierbas al rojo oscuro">
+        <div class="badge"><small>Mishki Pets</small>Barras largas de caldo de hueso</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="que" id="que-es">
+    <div class="wrap">
+      <h2>Qué es</h2>
+      <p class="sub">Un masticable largo de caldo de hueso, pensado para el momento del gustito.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F4E52" stroke-width="2" stroke-linecap="round"><path d="M7 4c2 0 3 1 5 1s3-1 5-1c2 0 3 2 2 4l-1 2v8c0 1.5-1 2-2 2s-2-.5-2-2v-6H10v6c0 1.5-1 2-2 2s-2-.5-2-2v-8L5 8C4 6 5 4 7 4z"/></svg></div>
+          <h3>Caldo de hueso</h3>
+          <p>Un masticable hecho a base de caldo de hueso, con un sabor que a los perros les encanta.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F4E52" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l14 8M19 8L5 16"/></svg></div>
+          <h3>Receta sencilla</h3>
+          <p>Pocos ingredientes y una preparación simple, sin complicaciones.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F4E52" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <h3>Hecho en Ecuador</h3>
+          <p>Una marca ecuatoriana, pensada para los perros de aquí.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="colores">
+    <div class="wrap center">
+      <h2>Seis tonos naturales</h2>
+      <p class="sub">Cada barra es larga, translúcida y brillante, con una línea al centro. Los tonos van del amarillo con hierbas al rojo oscuro.</p>
+      <div class="colores-grid">
+        <div class="color"><img src="assets/mishki_barra_01_amarillo.png" alt="Barra amarillo con hierbas"><div>Amarillo con hierbas</div></div>
+        <div class="color"><img src="assets/mishki_barra_02_ambar.png" alt="Barra ámbar claro"><div>Ámbar claro</div></div>
+        <div class="color"><img src="assets/mishki_barra_03_dorado.png" alt="Barra dorada"><div>Dorado</div></div>
+        <div class="color"><img src="assets/mishki_barra_04_ambar_rojizo.png" alt="Barra ámbar rojizo"><div>Ámbar rojizo</div></div>
+        <div class="color"><img src="assets/mishki_barra_05_marron.png" alt="Barra marrón"><div>Marrón</div></div>
+        <div class="color"><img src="assets/mishki_barra_06_rojo.png" alt="Barra rojo oscuro"><div>Rojo oscuro</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="producto" id="producto">
+    <div class="wrap producto-grid">
+      <div class="phone">
+        <video src="assets/barra_dorada.mp4" poster="assets/barra_dorada_poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+      <div>
+        <div class="eyebrow">La barra Mishki</div>
+        <h2>Una barra larga para disfrutar despacio</h2>
+        <p class="sub" style="margin-bottom:0">Así se ve la barra dorada de Mishki Pets: larga, brillante y con su línea al centro.</p>
+        <ul class="feat">
+          <li>Formato de barra larga, fácil de sostener.</li>
+          <li>Textura translúcida, con brillo natural.</li>
+          <li>Masticables de caldo de hueso para perros.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="empaque" id="empaque">
+    <div class="wrap empaque-grid">
+      <figure class="empaque-card">
+        <img src="assets/mishki_empaque_v2.jpg" alt="Empaque doypack de Mishki Pets con aros trenzados de masticable de caldo de hueso">
+        <figcaption>Propuesta de empaque · muestra aún no a la venta</figcaption>
+      </figure>
+      <div>
+        <div class="eyebrow">Empaque en evaluación</div>
+        <h2>Dos formatos en evaluación</h2>
+        <p class="sub">Estamos evaluando cómo presentar Mishki Pets. La foto muestra el empaque doypack con el formato de aro trenzado.</p>
+        <div class="formatos">
+          <div class="formato"><b>Barra larga</b><span>El formato de barra larga, pensado para disfrutar despacio.</span></div>
+          <div class="formato"><b>Aro trenzado</b><span>Aros trenzados en empaque doypack, en evaluación junto con la barra larga.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ecuador">
+    <div class="wrap ecuador-grid">
+      <div>
+        <div class="greca"></div>
+        <h2>Hecho en Ecuador</h2>
+        <p class="sub">Mishki Pets es una marca ecuatoriana. “Mishki” viene del kichwa y quiere decir dulce, golosina: justo lo que es para tu perro, su gustito.</p>
+        <a class="btn" href="#pruebalo">Quiero probarlo</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>Mishki</b><span>“Dulce, golosina” en kichwa.</span></div>
+        <div class="stat"><b>Ecuador</b><span>Una marca pensada aquí.</span></div>
+        <div class="stat"><b>Barra larga</b><span>El formato de Mishki Pets.</span></div>
+        <div class="stat"><b>Muy pronto</b><span>Producto aún no a la venta.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub" id="publicidad">
+    <div class="wrap center">
+      <h2>Publicidad</h2>
+      <p class="sub">El comercial corto de Mishki Pets, tipo televisión.</p>
+      <div class="ad-slot" role="img" aria-label="Espacio reservado para la publicidad">
+        <span class="tag">Espacio reservado</span>
+        <div>
+          <div class="play"></div>
+          <h3>Aquí irá la publicidad</h3>
+          <p>El comercial de Mishki Pets se colocará en este espacio cuando esté listo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prueba" id="pruebalo">
+    <div class="wrap">
+      <div class="prueba-box">
+        <div>
+          <h2>Pruébalo primero</h2>
+          <p class="sub" style="margin-bottom:0">Estamos preparando las primeras muestras. Déjanos tu nombre y WhatsApp y te avisamos cuando puedas probarlo con tu perro.</p>
+          <form onsubmit="event.preventDefault(); this.querySelector('.note').textContent='Vista previa: el formulario se activará al lanzar.';">
+            <div class="row">
+              <input type="text" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre">
+              <input type="tel" name="whatsapp" placeholder="Tu WhatsApp" aria-label="Tu WhatsApp">
+            </div>
+            <button class="btn gold" type="submit">Avisarme</button>
+            <p class="note">Vista previa: el formulario se activará al lanzar.</p>
+          </form>
+        </div>
+        <div class="prueba-img">
+          <img src="assets/barra_01_amarillo.png" alt="Barra amarilla con hierbas">
+          <img src="assets/barra_03_dorado.png" alt="Barra dorada">
+          <img src="assets/barra_06_limpia.png" alt="Barra rojo oscuro">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instagram" style="background: var(--cream-2);">
+    <div class="wrap insta-grid">
+      <figure>
+        <a href="instagram_simulacion.png"><img src="instagram_simulacion.png" alt="Simulación del perfil de Instagram @mishkipets con 114.327 seguidores. Simulación · cifras de ejemplo"></a>
+        <figcaption>Simulación · cifras de ejemplo</figcaption>
+      </figure>
+      <div>
+        <span class="pill">@mishkipets</span>
+        <h2>Así podría verse nuestro Instagram</h2>
+        <p class="sub">Una vista simulada de cómo se vería la cuenta de Mishki Pets cuando esté funcionando completa, con muchos seguidores y videos con muchas vistas. Las cifras son de ejemplo.</p>
+        <p class="note" style="margin-bottom:18px"><strong>Simulación · cifras de ejemplo.</strong> El perfil muestra 114.327 seguidores solo como cifra ilustrativa.</p>
+        <a class="btn" href="instagram_simulacion.png">Ver la simulación</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Mishki Pets · Hecho en Ecuador</span>
+    <span class="muestra">Muestra – producto aún no a la venta</span>
+    <small>Propuesta conceptual · Muestra aún no a la venta</small>
+  </div>
+</footer>
+</body>
+</html>
